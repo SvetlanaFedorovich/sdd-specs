@@ -1,0 +1,52 @@
+# Паспорт capability мастер-спеки. Лежит в openspec/specs/<capability>/.
+# Capability — устойчивая единица продукта (что система умеет), а не команда
+# и не сервис. Команды и сервисы меняются чаще, чем возможности продукта.
+
+id: auth/login
+title: Вход в систему
+status: active             # active | deprecated | planned
+
+# Компетенции, у которых есть фасет в этой capability.
+# Отсутствие фасета означает, что компетенция здесь не задействована.
+facets:
+  requirements: requirements.md
+  contracts: contracts/
+  backend: backend.md
+  frontend: frontend.md
+  quality: quality.md
+
+owners:
+  product: "@product-auth"
+  analysis: "@analysts"
+  backend: "@backend-auth"
+  frontend: "@frontend-web"
+  qa: "@qa-auth"
+
+# Действующие версии контрактов этой capability.
+contracts:
+  - file: contracts/auth-api.yaml
+    version: 3.1.0
+  - file: contracts/auth-events.yaml
+    version: 1.2.0
+
+# Что реализовано в коде и где. Ссылки на репозитории, не копии кода.
+implementations:
+  - repo: "<url бэкенд-репозитория>"
+    component: auth-service
+  - repo: "<url фронтенд-репозитория>"
+    component: web-auth
+
+# Связанные capability. Помогает оценить радиус изменения до его начала.
+depends_on:
+  - user/profile
+consumed_by:
+  - payments/transfer
+
+# История: только вмёрженные изменения, менявшие эту capability.
+# Мастер-спека описывает состояние; журнал переходов — здесь.
+change_log:
+  - change: 2026-08-example-mfa-login
+    date: null
+    summary: "Добавлен второй фактор по одноразовому коду"
+
+last_reviewed: 2026-08-12

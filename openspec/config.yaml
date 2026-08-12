@@ -1,0 +1,53 @@
+schema: sdd-multi
+
+context: |
+  Repository: cross-competency specification repository. No application code here.
+  Product domain: <ЗАПОЛНИТЬ: например, banking backend + web/mobile surfaces>.
+
+  Competencies present: analysis, backend, frontend, qa, ops, data.
+
+  Tech stack (ЗАПОЛНИТЬ под проект):
+    Backend: Java 21, Spring Boot 3.5, Maven, JUnit 5, Mockito.
+    Frontend: TypeScript 5, React 18, Vite.
+    Sync integration: REST over HTTPS, contracts in OpenAPI 3.1.
+    Async integration: Kafka, contracts in AsyncAPI 3.0.
+    Storage: PostgreSQL 15, Liquibase migrations.
+    E2E: Playwright.
+
+  Structural invariants of this repository:
+    - One directory under changes/ == one business feature, not one competency.
+    - Competency work lives in subdirectories of that feature directory.
+    - specs/ is grouped by product capability, describing CURRENT behaviour.
+    - API and event contracts under contracts/ are the single source of truth.
+      Backend and frontend artifacts reference a contract version, never restate it.
+  ## Технические ограничения
+  Сервис auth-service на Java 17 — недоступны virtual threads, pattern matching for switch.
+
+rules:
+  # --- контракты ---
+  - "Do not describe request/response fields in prose when a contract file exists; reference the contract path and version instead."
+  - "Never let backend and frontend artifacts declare different contract versions for the same interaction."
+  - "A breaking contract change requires an explicit migration and deprecation section; silent field removal or type change is forbidden."
+
+  # --- порядок работы ---
+  - "Do not produce design artifacts before the contract for the affected interaction exists at least in draft."
+  - "Do not produce tasks before design; do not write tasks that no spec statement justifies."
+  - "Acceptance criteria must be authored before implementation tasks are marked ready, not backfilled afterwards."
+
+  # --- архитектурные запреты ---
+  - "Do not propose direct database access across service boundaries; integrate via API or events."
+  - "Do not propose synchronous chains longer than two hops for user-facing paths; use async messaging instead."
+  - "Do not place business rules in frontend artifacts; frontend specs describe presentation, state and interaction only."
+
+  # --- гигиена спек ---
+  - "Do not copy code into specs. Describe observable behaviour, contracts and constraints."
+  - "Do not write a spec statement that cannot be verified; every requirement needs an observable outcome."
+  - "When modifying existing behaviour, state the delta against the master spec explicitly (added / changed / removed)."
+
+competencies:
+  analysis:  { dir: analysis,  owners: "@analysts" }
+  backend:   { dir: backend,   owners: "@backend" }
+  frontend:  { dir: frontend,  owners: "@frontend" }
+  qa:        { dir: qa,        owners: "@qa" }
+  ops:       { dir: ops,       owners: "@devops" }
+  data:      { dir: data,      owners: "@data" }

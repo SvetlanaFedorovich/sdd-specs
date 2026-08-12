@@ -1,0 +1,170 @@
+name: sdd-multi
+version: 1.0.0
+description: >
+  Cross-competency SDD workflow. One change == one business feature.
+  Competency artifacts live side by side inside the change and converge on a shared contract.
+
+# Стадии — общий словарь для всех компетенций. Компетенция может пропустить стадию,
+# но не может изобрести свою: манифест change.yaml должен читаться единообразно.
+stages:
+  - id: intent      # зачем вообще, какая проблема
+  - id: contract    # граница между компетенциями
+  - id: specify     # что именно должно наблюдаться
+  - id: design      # как это устроено внутри
+  - id: plan        # во что это распадается
+
+artifacts:
+
+  # ---------------------------------------------------------------- intent
+  proposal:
+    stage: intent
+    path: proposal.md
+    template: templates/proposal.md
+    requires: []
+    description: >
+      Единый на всю фичу. Проблема, влияние, участвующие компетенции,
+      рассмотренные альтернативы. Пишется вместе, а не каждой командой отдельно.
+    self_review:
+      - "Названа проблема и её измеримое влияние, а не сразу решение?"
+      - "Перечислены ВСЕ затронутые компетенции, включая ops и data?"
+      - "Отвергнутые альтернативы описаны с причиной отказа?"
+      - "Указано, что произойдёт, если не делать ничего?"
+
+  # -------------------------------------------------------------- analysis
+  requirements:
+    stage: specify
+    path: analysis/requirements.md
+    template: templates/requirements.md
+    requires: [proposal]
+    description: Бизнес-требования и user stories с приоритетами MoSCoW.
+    self_review:
+      - "Каждое требование проверяемо и имеет наблюдаемый исход?"
+      - "Указаны роли и права доступа для каждого сценария?"
+      - "Зафиксированы допущения и ограничения, включая регуляторные?"
+      - "Нет ли требований, описывающих реализацию вместо поведения?"
+
+  acceptance:
+    stage: specify
+    path: analysis/acceptance.md
+    template: templates/acceptance.md
+    requires: [requirements]
+    description: Критерии приёмки в Given/When/Then, включая ошибки и границы.
+    self_review:
+      - "Каждая user story покрыта хотя бы одним критерием?"
+      - "Описаны негативные сценарии и поведение при отказе зависимостей?"
+      - "Нет ли критериев, требующих заглянуть в код или БД для проверки?"
+
+  # -------------------------------------------------------------- contract
+  # Узел сходимости. Всё, что пересекает границу компетенций, проходит здесь.
+  api_contract:
+    stage: contract
+    path: contracts/README.md
+    template: templates/contract.md
+    requires: [requirements]
+    description: >
+      Индекс контрактов фичи + сами файлы OpenAPI/AsyncAPI рядом.
+      Единственное место, где определены поля, коды ошибок и события.
+    self_review:
+      - "Контракт версионирован, и указано, breaking он или нет?"
+      - "Перечислены ВСЕ коды ошибок с условиями возникновения?"
+      - "Для breaking change описаны период депрекации и путь миграции?"
+      - "Совпадает ли версия с тем, что укажут backend и frontend?"
+      - "Проходит ли файл контракта линтер схемы (spectral / asyncapi validate)?"
+
+  # --------------------------------------------------------------- backend
+  backend_spec:
+    stage: specify
+    path: backend/spec.md
+    template: templates/backend-spec.md
+    requires: [api_contract, requirements]
+    description: Наблюдаемое поведение сервиса как дельта к мастер-спеке.
+    self_review:
+      - "Указана версия контракта, а не пересказ его полей?"
+      - "Дельта помечена как ADDED / CHANGED / REMOVED относительно specs/?"
+      - "Описаны идемпотентность и поведение при повторной доставке?"
+      - "Заданы требования к консистентности и транзакционным границам?"
+
+  backend_design:
+    stage: design
+    path: backend/design.md
+    template: templates/backend-design.md
+    requires: [backend_spec]
+    description: Внутреннее устройство, схема данных, миграции, откат.
+    self_review:
+      - "Есть ли стратегия откачивания без потери данных?"
+      - "Миграции обратно совместимы и разделены с деплоем кода?"
+      - "Описано поведение под нагрузкой и при недоступности зависимостей?"
+      - "Нет ли предложений прямого доступа к БД другого сервиса?"
+
+  # -------------------------------------------------------------- frontend
+  frontend_spec:
+    stage: specify
+    path: frontend/spec.md
+    template: templates/frontend-spec.md
+    requires: [api_contract, acceptance]
+    description: Экраны, состояния, переходы, работа с ошибками и доступность.
+    self_review:
+      - "Указана та же версия контракта, что и в backend/spec.md?"
+      - "Описаны ВСЕ состояния: loading, empty, partial, error, offline?"
+      - "Нет ли бизнес-правил, которые должны жить на бэкенде?"
+      - "Заданы требования доступности и поведение с клавиатуры?"
+      - "Описано поведение при неуспешной валидации на сервере?"
+
+  frontend_design:
+    stage: design
+    path: frontend/design.md
+    template: templates/frontend-design.md
+    requires: [frontend_spec]
+    description: Композиция компонентов, состояние, кеширование, фичефлаги.
+    self_review:
+      - "Определены владение состоянием и стратегия инвалидации кеша?"
+      - "Учтены гонки запросов и отмена устаревших ответов?"
+      - "Описано поведение под фичефлагом, включая выключенное состояние?"
+
+  # -------------------------------------------------------------------- qa
+  test_plan:
+    stage: design
+    path: qa/test-plan.md
+    template: templates/test-plan.md
+    requires: [acceptance, api_contract]
+    description: Что и на каком уровне проверяем, включая контрактные тесты.
+    self_review:
+      - "Каждый критерий приёмки сопоставлен с уровнем проверки?"
+      - "Есть ли контрактные тесты на границе backend/frontend?"
+      - "Определены тестовые данные и способ их получения?"
+      - "Указано, что НЕ тестируется и почему — осознанно?"
+
+  # ------------------------------------------------------------------- ops
+  ops_spec:
+    stage: design
+    path: ops/spec.md
+    template: templates/ops-spec.md
+    requires: [backend_design]
+    description: Развёртывание, наблюдаемость, алерты, ёмкость, секреты.
+    self_review:
+      - "Определены метрики, логи и трассировка для новой функциональности?"
+      - "Есть ли алерты с внятным порогом и владельцем реакции?"
+      - "Описан порядок выката и критерий немедленного откачивания?"
+
+  # ------------------------------------------------------------------ plan
+  tasks:
+    stage: plan
+    path: tasks.md
+    template: templates/tasks.md
+    requires: [backend_design, frontend_design, test_plan]
+    description: >
+      Единый план фичи с задачами по компетенциям и явными зависимостями.
+      Каждая задача ссылается на утверждение спеки, которое её оправдывает.
+    self_review:
+      - "Каждая задача ссылается на конкретное утверждение спеки?"
+      - "Порядок учитывает: контракт → бэкенд → фронтенд → e2e?"
+      - "Есть ли задачи на обновление мастер-спеки и на удаление фичефлага?"
+      - "Нет ли задач без владеющей компетенции?"
+
+# Пропуск компетенции легален и должен быть объявлен явно в change.yaml
+# (participants[].status: not_involved) — молчаливое отсутствие артефакта считается ошибкой.
+validation:
+  require_change_manifest: change.yaml
+  contract_version_must_match: [backend_spec, frontend_spec]
+  forbid_unreferenced_tasks: true
+

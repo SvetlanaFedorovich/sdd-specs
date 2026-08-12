@@ -1,0 +1,56 @@
+# Манифест изменения. Обязателен в каждом каталоге changes/<id>/.
+# Отвечает на вопрос «в каком состоянии фича целиком», который иначе
+# приходится собирать опросом команд.
+
+id: 2026-08-example-mfa-login
+title: Многофакторный вход по одноразовому коду
+status: in_progress        # draft | in_progress | partially_shipped | shipped | abandoned
+
+# Capability мастер-спеки, поведение которых меняется.
+capabilities:
+  - auth/login
+
+# Контракты фичи и их версии. Источник правды для проверки согласованности:
+# backend/spec.md и frontend/spec.md должны ссылаться на эти же версии.
+contracts:
+  - file: contracts/auth-api.yaml
+    version: 3.1.0
+    breaking: false
+
+# Участники. Компетенция, которая не участвует, объявляется явно
+# со status: not_involved. Молчаливое отсутствие артефактов — ошибка валидации,
+# потому что неотмеченная компетенция узнаёт о фиче слишком поздно.
+participants:
+  - competency: analysis
+    status: done            # not_involved | in_progress | done | blocked
+    owner: "@ivanov"
+  - competency: backend
+    status: in_progress
+    owner: "@petrov"
+  - competency: frontend
+    status: in_progress
+    owner: "@sidorov"
+  - competency: qa
+    status: in_progress
+    owner: "@kuznetsova"
+  - competency: ops
+    status: not_involved
+    reason: "Новых инфраструктурных объектов нет, используется существующий топик"
+  - competency: data
+    status: not_involved
+    reason: "Схема аналитического хранилища не меняется"
+
+# Фичефлаг: обязателен, если выкат поэтапный.
+feature_flag:
+  name: auth_mfa_otp
+  removal_condition: "100% трафика на новом пути в течение 14 дней"
+
+links:
+  epic: "<ссылка на задачу в трекере>"
+  design: "<ссылка на макеты>"
+
+# Заполняется при архивации. Пока пусто — фича не завершена,
+# даже если код в продакшене.
+archived:
+  date: null
+  master_spec_updated: false

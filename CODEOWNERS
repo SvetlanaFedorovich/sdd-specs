@@ -1,0 +1,29 @@
+# CODEOWNERS — распределение ответственности при ревью
+
+# Контракты требуют согласия всех сторон границы. Односторонне изменённый контракт
+# это не контракт, а пожелание.
+**/contracts/**                @backend-team @frontend-team @architecture
+
+# Артефакты компетенций ревьюятся владеющими командами
+**/analysis/**                 @analysts @product
+**/backend/**                  @backend-team
+**/frontend/**                 @frontend-team
+**/qa/**                       @qa-team
+**/ops/**                      @devops-team
+
+# Манифест изменения и tasks.md требуют согласия всех участвующих компетенций,
+# потому что там порядок работ между командами
+**/change.yaml                 @analysts @backend-team @frontend-team @qa-team
+**/tasks.md                    @analysts @backend-team @frontend-team @qa-team
+
+# Мастер-спека в specs/ — территория владельцев capability, указанных
+# в capability.yaml. Здесь для примера — общее требование хотя бы одного из них.
+/openspec/specs/**             @product @backend-team @frontend-team
+
+# Схема и конфигурация — решения, влияющие на всю структуру репозитория
+/openspec/config.yaml          @architecture
+/openspec/schemas/**           @architecture
+/docs/**                       @architecture @product
+
+# Скрипты — влияют на автоматизацию и CI
+/scripts/**                    @devops-team
