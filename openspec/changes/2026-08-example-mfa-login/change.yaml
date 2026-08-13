@@ -1,0 +1,46 @@
+# Манифест изменения. Разобранный сквозной пример.
+# Показывает заполненный манифест: на него ссылаются README.md и docs/GUIDE.md.
+
+id: 2026-08-example-mfa-login
+title: Многофакторный вход по одноразовому коду
+status: in_progress        # draft | in_progress | partially_shipped | shipped | abandoned
+
+capabilities:
+  - auth/login
+
+contracts:
+  - file: contracts/auth-api.yaml
+    version: 3.1.0
+    breaking: false
+
+participants:
+  - competency: analysis
+    status: done
+    owner: "@ivanov"
+  - competency: backend
+    status: in_progress
+    owner: "@petrov"
+  - competency: frontend
+    status: in_progress
+    owner: "@sidorov"
+  - competency: qa
+    status: in_progress
+    owner: "@kuznetsova"
+  - competency: ops
+    status: not_involved
+    reason: "Новых инфраструктурных объектов нет: код доставляется через существующий notification-service, топик auth.events уже заведён"
+  - competency: data
+    status: not_involved
+    reason: "Схема аналитического хранилища не меняется, новые события укладываются в существующий контракт auth-events@1.2.0"
+
+feature_flag:
+  name: auth_mfa_otp
+  removal_condition: "100% трафика на новом пути в течение 14 дней и нулевой поток вызовов POST /sessions без mfa_token"
+
+links:
+  epic: "https://tracker.example.com/browse/AUTH-1420"
+  design: "https://design.example.com/file/auth-mfa"
+
+archived:
+  date: null
+  master_spec_updated: false

@@ -1,0 +1,54 @@
+# Паспорт capability мастер-спеки. Лежит в openspec/specs/<capability>/.
+# Capability — устойчивая единица продукта (что система умеет), а не команда
+# и не сервис. Команды и сервисы меняются чаще, чем возможности продукта.
+
+id: auth/login
+title: Вход в систему
+status: active             # active | deprecated | planned
+
+facets:
+  requirements: requirements.md
+  contracts: contracts/
+  backend: backend.md
+  frontend: frontend.md
+  quality: quality.md
+
+owners:
+  product: "@popova"
+  analysis: "@ivanov"
+  backend: "@petrov"
+  frontend: "@sidorov"
+  qa: "@kuznetsova"
+
+# Действующие версии контрактов этой capability.
+# Пока change 2026-08-example-mfa-login не завершён, здесь остаётся 3.0.0:
+# мастер-спека описывает то, что работает сегодня, а не то, что проектируется.
+contracts:
+  - file: contracts/auth-api.yaml
+    version: 3.0.0
+  - file: contracts/auth-events.yaml
+    version: 1.2.0
+
+implementations:
+  - repo: "https://git.example.com/auth/auth-service"
+    component: auth-service
+  - repo: "https://git.example.com/web/web-client"
+    component: web-auth
+  - repo: "https://git.example.com/mobile/ios-app"
+    component: mobile-ios
+  - repo: "https://git.example.com/mobile/android-app"
+    component: mobile-android
+
+depends_on:
+  - user/profile
+consumed_by:
+  - payments/transfer
+
+# История: только вмёрженные изменения, менявшие эту capability.
+# Мастер-спека описывает состояние; журнал переходов — здесь.
+change_log:
+  - change: 2026-05-session-lifetime
+    date: 2026-05-20
+    summary: "Срок жизни сессии сокращён до часа, добавлено обновление токена"
+
+last_reviewed: 2026-08-12

@@ -2,8 +2,8 @@
 
 ## Перед первым MR
 
-1. Прочитайте [docs/GUIDE.md](docs/GUIDE.md) целиком, затем [docs/WORKFLOW.md](docs/WORKFLOW.md) и [docs/ANTIPATTERNS.md](docs/ANTIPATTERNS.md)
-2. Изучите разобранный пример: `openspec/changes/archive/2026-08-example-mfa-login/` (когда он будет создан)
+1. Посмотрите схему [docs/FLOW.md](docs/FLOW.md), затем прочитайте [docs/GUIDE.md](docs/GUIDE.md) целиком, [docs/WORKFLOW.md](docs/WORKFLOW.md) и [docs/ANTIPATTERNS.md](docs/ANTIPATTERNS.md)
+2. Изучите разобранный пример: `openspec/changes/2026-08-example-mfa-login/` и мастер-спеку `openspec/specs/auth/login/`, на которую он ссылается
 3. Проверьте, что у вас установлены `openspec`, `spectral`, `asyncapi` из раздела «Установка»
 
 ## Общие правила

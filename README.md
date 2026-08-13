@@ -49,7 +49,9 @@ openspec/
 
 ## С чего начать
 
-Читать по порядку: [docs/GUIDE.md](docs/GUIDE.md) — основная инструкция, 
+Если нужно просто понять, что делать со своей задачей: [docs/FLOW.md](docs/FLOW.md) — схема-алгоритм на одной странице, от выбора маршрута до архивации. Та же схема для правки и печати: [docs/FLOW.drawio](docs/FLOW.drawio).
+
+Дальше по порядку: [docs/GUIDE.md](docs/GUIDE.md) — основная инструкция, 
 затем [docs/WORKFLOW.md](docs/WORKFLOW.md), [docs/CONVENTIONS.md](docs/CONVENTIONS.md) и обязательно [docs/ANTIPATTERNS.md](docs/ANTIPATTERNS.md).
 
-Готовый разобранный пример сквозной фичи: `openspec/changes/2026-08-example-mfa-login/`.
+Готовый разобранный пример сквозной фичи: `openspec/changes/2026-08-example-mfa-login/` — заполнены все артефакты от Intent до задач. Мастер-спека, которую этот change меняет: `openspec/specs/auth/login/`. Пара показывает главное различие: change описывает переход, мастер-спека — состояние.

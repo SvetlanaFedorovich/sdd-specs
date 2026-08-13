@@ -1,0 +1,590 @@
+<mxfile host="Electron" agent="sdd-specs" pages="5">
+  <diagram name="1. Выбор маршрута" id="1">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p1s" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E9F6EC;strokeColor=#4A8F5F;fontColor=#16301F;fontSize=12;" value="&lt;b&gt;Появилась задача&lt;/b&gt;&lt;br/&gt;фича, доработка или дефект" vertex="1">
+          <mxGeometry height="50" width="300" x="350" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1q1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#C9A227;fontColor=#3D3016;fontSize=11;" value="Нужно только поправить&lt;br/&gt;&lt;b&gt;текст описания&lt;/b&gt;?&lt;br/&gt;Само поведение системы&lt;br/&gt;остаётся прежним" vertex="1">
+          <mxGeometry height="100" width="300" x="350" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p1d" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9FB;strokeColor=#2F5C9E;fontColor=#12294A;fontSize=12;arcSize=8;" value="&lt;b&gt;МАРШРУТ D&lt;/b&gt;&lt;br/&gt;Правка текста" vertex="1">
+          <mxGeometry height="60" width="240" x="780" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="p1q2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#C9A227;fontColor=#3D3016;fontSize=11;" value="Меняется &lt;b&gt;обмен данными&lt;/b&gt;&lt;br/&gt;между сервером и клиентом?&lt;br/&gt;поля, коды ошибок, события" vertex="1">
+          <mxGeometry height="100" width="300" x="350" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="p1a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9FB;strokeColor=#2F5C9E;fontColor=#12294A;fontSize=12;arcSize=8;" value="&lt;b&gt;МАРШРУТ A&lt;/b&gt;&lt;br/&gt;Полный цикл" vertex="1">
+          <mxGeometry height="60" width="240" x="780" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="p1q3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#C9A227;fontColor=#3D3016;fontSize=11;" value="В работе участвует больше&lt;br/&gt;&lt;b&gt;одной компетенции&lt;/b&gt;?" vertex="1">
+          <mxGeometry height="90" width="300" x="350" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="p1q4" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#C9A227;fontColor=#3D3016;fontSize=11;" value="Это &lt;b&gt;дефект&lt;/b&gt;?&lt;br/&gt;система работает не так,&lt;br/&gt;как от неё ожидают" vertex="1">
+          <mxGeometry height="90" width="300" x="350" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="p1b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9FB;strokeColor=#2F5C9E;fontColor=#12294A;fontSize=12;arcSize=8;" value="&lt;b&gt;МАРШРУТ B&lt;/b&gt;&lt;br/&gt;Одна компетенция" vertex="1">
+          <mxGeometry height="60" width="240" x="780" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="p1q5" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#C9A227;fontColor=#3D3016;fontSize=11;" value="Описание говорит,&lt;br/&gt;как должно быть,&lt;br/&gt;а код так &lt;b&gt;не делает&lt;/b&gt;?" vertex="1">
+          <mxGeometry height="100" width="300" x="350" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9FB;strokeColor=#2F5C9E;fontColor=#12294A;fontSize=12;arcSize=8;" value="&lt;b&gt;МАРШРУТ C1&lt;/b&gt;&lt;br/&gt;Правится только код" vertex="1">
+          <mxGeometry height="70" width="270" x="80" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9FB;strokeColor=#2F5C9E;fontColor=#12294A;fontSize=12;arcSize=8;" value="&lt;b&gt;МАРШРУТ C2&lt;/b&gt;&lt;br/&gt;Сначала описание,&lt;br/&gt;потом код" vertex="1">
+          <mxGeometry height="70" width="270" x="660" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="p1note" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBFCFE;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=13;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;dashed=1;" value="Сомневаетесь между маршрутами — берите более полный. Лишний документ стоит часа работы,&lt;br&gt;а несогласованная граница между сервером и клиентом — недели на то, чтобы собрать всё вместе.&lt;br&gt;&lt;br&gt;Выбранный маршрут объявляется в proposal.md явно: пропуск шага&lt;br&gt;отличается от осознанного тем, что его невозможно оспорить на ревью." vertex="1">
+          <mxGeometry height="105" width="850" x="80" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="p1e1" edge="1" parent="1" source="p1s" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="p1q1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1e2" edge="1" parent="1" source="p1q1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="p1d" value="да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1e3" edge="1" parent="1" source="p1q1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="p1q2" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1e4" edge="1" parent="1" source="p1q2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="p1a" value="да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1e5" edge="1" parent="1" source="p1q2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="p1q3" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1e6" edge="1" parent="1" source="p1q3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" target="p1a" value="да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1e7" edge="1" parent="1" source="p1q3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="p1q4" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1e8" edge="1" parent="1" source="p1q4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="p1b" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1e9" edge="1" parent="1" source="p1q4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="p1q5" value="да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1e10" edge="1" parent="1" source="p1q5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;exitX=0;exitY=0.5;" target="p1c1" value="да, описание верное">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1e11" edge="1" parent="1" source="p1q5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;exitX=1;exitY=0.5;" target="p1c2" value="нет, в описании&amp;#10;пробел или ошибка">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2. Обзор и словарь" id="2">
+    <mxGraphModel dx="1222" dy="916" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p2t" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBFCFE;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=13;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;dashed=1;" value="&lt;b&gt;Маршрут A: шесть вопросов, на которые команда отвечает по порядку&lt;/b&gt;&lt;br/&gt;Каждый следующий опирается на ответ предыдущего. Подробности — на странице 3." vertex="1">
+          <mxGeometry height="55" width="1090" x="40" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="o1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#2F5C9E;fontColor=#12294A;fontSize=13;arcSize=8;" value="&lt;b&gt;1 · Зачем меняем&lt;/b&gt;&lt;br/&gt;Договориться, что должно стать лучше&lt;br/&gt;и по каким числам это будет видно" vertex="1">
+          <mxGeometry height="80" width="400" x="40" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="o2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#2F5C9E;fontColor=#12294A;fontSize=13;arcSize=8;" value="&lt;b&gt;2 · Что именно меняем&lt;/b&gt;&lt;br/&gt;Описать поведение системы&lt;br/&gt;и как проверить, что оно верное" vertex="1">
+          <mxGeometry height="80" width="400" x="40" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="e_o1_o2" edge="1" parent="1" source="o1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="o2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#2F5C9E;fontColor=#12294A;fontSize=13;arcSize=8;" value="&lt;b&gt;3 · Где граница между командами&lt;/b&gt;&lt;br/&gt;Записать, какие данные ходят&lt;br/&gt;между сервером и клиентом" vertex="1">
+          <mxGeometry height="80" width="400" x="40" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="e_o2_o3" edge="1" parent="1" source="o2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="o3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#2F5C9E;fontColor=#12294A;fontSize=13;arcSize=8;" value="&lt;b&gt;4 · Кто что делает у себя&lt;/b&gt;&lt;br/&gt;Каждая компетенция описывает свою часть —&lt;br/&gt;одновременно с другими" vertex="1">
+          <mxGeometry height="80" width="400" x="40" y="446" as="geometry" />
+        </mxCell>
+        <mxCell id="e_o3_o4" edge="1" parent="1" source="o3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="o4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#2F5C9E;fontColor=#12294A;fontSize=13;arcSize=8;" value="&lt;b&gt;5 · В каком порядке работать&lt;/b&gt;&lt;br/&gt;Один план на всю фичу,&lt;br/&gt;с зависимостями между командами" vertex="1">
+          <mxGeometry height="80" width="400" x="40" y="558" as="geometry" />
+        </mxCell>
+        <mxCell id="e_o4_o5" edge="1" parent="1" source="o4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="o5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#2F5C9E;fontColor=#12294A;fontSize=13;arcSize=8;" value="&lt;b&gt;6 · Сделать и зафиксировать&lt;/b&gt;&lt;br/&gt;Написать код, затем обновить описание&lt;br/&gt;того, как система работает" vertex="1">
+          <mxGeometry height="80" width="400" x="40" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="e_o5_o6" edge="1" parent="1" source="o5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="o6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2why" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBFCFE;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=13;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;dashed=1;" value="Шаг 3 стоит в середине не случайно. Пока граница не записана,&lt;br/&gt;сервер и клиент проектируют под разные представления&lt;br/&gt;об одних данных, и расхождение обнаружится только при попытке&lt;br/&gt;собрать всё вместе — это самый дорогой вид ошибок." vertex="1">
+          <mxGeometry height="118" width="400" x="40" y="792" as="geometry" />
+        </mxCell>
+        <mxCell id="g_h1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE9FB;strokeColor=#2F5C9E;fontColor=#12294A;fontSize=12;fontStyle=1;" value="Слово" vertex="1">
+          <mxGeometry height="34" width="210" x="500" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="g_h2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE9FB;strokeColor=#2F5C9E;fontColor=#12294A;fontSize=12;fontStyle=1;" value="Что означает" vertex="1">
+          <mxGeometry height="34" width="420" x="710" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="gt_0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Контракт" vertex="1">
+          <mxGeometry height="52" width="210" x="500" y="144" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Файл, описывающий обмен данными между сервером и клиентом: какие запросы бывают, какие в них поля, какие ошибки" vertex="1">
+          <mxGeometry height="52" width="420" x="710" y="144" as="geometry" />
+        </mxCell>
+        <mxCell id="gt_1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Спека, описание" vertex="1">
+          <mxGeometry height="52" width="210" x="500" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Описание поведения: что система делает и при каких условиях. Не код и не инструкция по реализации" vertex="1">
+          <mxGeometry height="52" width="420" x="710" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="gt_2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Мастер-спека" vertex="1">
+          <mxGeometry height="52" width="210" x="500" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Описание того, как система работает СЕГОДНЯ (openspec/specs/). Живёт годами" vertex="1">
+          <mxGeometry height="52" width="420" x="710" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="gt_3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Изменение, change" vertex="1">
+          <mxGeometry height="52" width="210" x="500" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Каталог с описанием одного перехода в новое состояние (openspec/changes/). Живёт недели и уходит в архив" vertex="1">
+          <mxGeometry height="52" width="420" x="710" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="gt_4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Компетенция" vertex="1">
+          <mxGeometry height="52" width="210" x="500" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Вид работы: аналитика, бэкенд, фронтенд, тестирование, эксплуатация, данные" vertex="1">
+          <mxGeometry height="52" width="420" x="710" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="gt_5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Capability" vertex="1">
+          <mxGeometry height="40" width="210" x="500" y="404" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Возможность продукта, например «вход в систему» или «перевод денег»" vertex="1">
+          <mxGeometry height="40" width="420" x="710" y="404" as="geometry" />
+        </mxCell>
+        <mxCell id="gt_6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Требование, REQ-n" vertex="1">
+          <mxGeometry height="40" width="210" x="500" y="444" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Одно утверждение о том, что система должна делать" vertex="1">
+          <mxGeometry height="40" width="420" x="710" y="444" as="geometry" />
+        </mxCell>
+        <mxCell id="gt_7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Критерий приёмки (AC-n)" vertex="1">
+          <mxGeometry height="40" width="210" x="500" y="484" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Проверяемый сценарий, подтверждающий требование" vertex="1">
+          <mxGeometry height="40" width="420" x="710" y="484" as="geometry" />
+        </mxCell>
+        <mxCell id="gt_8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Дельта" vertex="1">
+          <mxGeometry height="52" width="210" x="500" y="524" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Разница между тем, как система работает сейчас, и тем, как будет после изменения" vertex="1">
+          <mxGeometry height="52" width="420" x="710" y="524" as="geometry" />
+        </mxCell>
+        <mxCell id="gt_9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Задачи Z-*" vertex="1">
+          <mxGeometry height="40" width="210" x="500" y="576" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Задачи на обновление мастер-спеки. Без них фича считается незакрытой" vertex="1">
+          <mxGeometry height="40" width="420" x="710" y="576" as="geometry" />
+        </mxCell>
+        <mxCell id="gt_10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Ломающее изменение" vertex="1">
+          <mxGeometry height="52" width="210" x="500" y="616" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Правка контракта, после которой существующие потребители перестают работать без переделки" vertex="1">
+          <mxGeometry height="52" width="420" x="710" y="616" as="geometry" />
+        </mxCell>
+        <mxCell id="gt_11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Фичефлаг" vertex="1">
+          <mxGeometry height="52" width="210" x="500" y="668" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Переключатель, которым новое поведение включается и выключается без выкладки кода" vertex="1">
+          <mxGeometry height="52" width="420" x="710" y="668" as="geometry" />
+        </mxCell>
+        <mxCell id="gt_12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Линтер" vertex="1">
+          <mxGeometry height="40" width="210" x="500" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Программа, проверяющая файл контракта на формальные ошибки" vertex="1">
+          <mxGeometry height="40" width="420" x="710" y="720" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="3. Маршрут A - подробно" id="3-a">
+    <mxGraphModel dx="1629" dy="1221" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p3t" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBFCFE;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=13;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;dashed=1;" value="&lt;b&gt;Маршрут A · полный цикл&lt;/b&gt;&lt;br/&gt;Ромбы — точки принятия решения. Ответ «нет» означает возврат на шаг назад (красная стрелка):&lt;br/&gt;шаг не закончен, и идти дальше «пока согласуем параллельно» нельзя.&lt;br/&gt;Номера шагов совпадают с docs/WORKFLOW.md, где каждый шаг расписан словами." vertex="1">
+          <mxGeometry height="95" width="1090" x="40" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="&lt;b&gt;ШАГ 0 · Завести каталог изменения&lt;/b&gt;&lt;br/&gt;Создать папку, куда все положат свои описания&lt;br/&gt;―――&lt;br/&gt;Кто: владелец фичи &amp;nbsp;·&amp;nbsp; Файл: change.yaml&lt;br/&gt;bash scripts/new-change.sh 2026-08-slug" vertex="1">
+          <mxGeometry height="107" width="450" x="360" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="g0" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#C9A227;fontColor=#3D3016;fontSize=11;" value="Все компетенции в списке?&lt;br/&gt;Кто не участвует — написал, почему?" vertex="1">
+          <mxGeometry height="60" width="450" x="360" y="312" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="&lt;b&gt;ШАГ 1 · Договориться, зачем меняем&lt;/b&gt;&lt;br/&gt;Встреча на 30–60 минут: что должно стать лучше, по каким числам&lt;br/&gt;это будет видно, что будет, если не делать ничего&lt;br/&gt;―――&lt;br/&gt;Кто: все участвующие компетенции вместе &amp;nbsp;·&amp;nbsp; Файл: proposal.md&lt;br/&gt;Помощь: prompts/intent-steward-core.md" vertex="1">
+          <mxGeometry height="124" width="450" x="360" y="417" as="geometry" />
+        </mxCell>
+        <mxCell id="g1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#C9A227;fontColor=#3D3016;fontSize=11;" value="Понятно, что улучшаем?&lt;br/&gt;Есть числа «сейчас → цель»?" vertex="1">
+          <mxGeometry height="60" width="450" x="360" y="586" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="&lt;b&gt;ШАГ 2 · Описать требуемое поведение&lt;/b&gt;&lt;br/&gt;Что система должна делать (REQ-n) и как проверить&lt;br/&gt;каждое из этих утверждений (AC-n)&lt;br/&gt;―――&lt;br/&gt;Кто: аналитика ведёт, тестирование участвует&lt;br/&gt;Файлы: analysis/requirements.md, analysis/acceptance.md" vertex="1">
+          <mxGeometry height="124" width="450" x="360" y="691" as="geometry" />
+        </mxCell>
+        <mxCell id="g2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#C9A227;fontColor=#3D3016;fontSize=11;" value="У каждого требования есть&lt;br/&gt;хотя бы одна проверка?" vertex="1">
+          <mxGeometry height="60" width="450" x="360" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="&lt;b&gt;ШАГ 3 · Договориться о границе&lt;/b&gt;&lt;br/&gt;Записать, какие данные ходят между сервером и клиентом:&lt;br/&gt;запросы, поля, ошибки. Пишется совместно за одним файлом,&lt;br/&gt;а не «сервер написал — клиент посмотрел»&lt;br/&gt;―――&lt;br/&gt;Кто: бэкенд и фронтенд &lt;b&gt;вместе&lt;/b&gt;, архитектура согласует&lt;br/&gt;Файлы: contracts/ &amp;nbsp;·&amp;nbsp; spectral lint contracts/*.yaml" vertex="1">
+          <mxGeometry height="141" width="450" x="360" y="965" as="geometry" />
+        </mxCell>
+        <mxCell id="g3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#C9A227;fontColor=#3D3016;fontSize=11;" value="Линтер без ошибок? Обе стороны согласны?&lt;br/&gt;Если старые потребители сломаются —&lt;br/&gt;описан путь перехода?" vertex="1">
+          <mxGeometry height="73" width="450" x="360" y="1151" as="geometry" />
+        </mxCell>
+        <mxCell id="par" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E9F6EC;strokeColor=#4A8F5F;fontColor=#16301F;fontSize=12;" value="Граница зафиксирована. Дальше компетенции работают одновременно, не ожидая друг друга" vertex="1">
+          <mxGeometry height="55" width="760" x="205" y="1269" as="geometry" />
+        </mxCell>
+        <mxCell id="s4b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="&lt;b&gt;ШАГ 4 · Описание бэкенда&lt;/b&gt;&lt;br/&gt;Поведение сервера со ссылкой&lt;br/&gt;на версию контракта&lt;br/&gt;―――&lt;br/&gt;Кто: бэкенд&lt;br/&gt;Файл: backend/spec.md" vertex="1">
+          <mxGeometry height="120" width="340" x="55" y="1369" as="geometry" />
+        </mxCell>
+        <mxCell id="s4f" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="&lt;b&gt;ШАГ 4 · Описание фронтенда&lt;/b&gt;&lt;br/&gt;Экраны, состояния,&lt;br/&gt;реакция на ошибки&lt;br/&gt;―――&lt;br/&gt;Кто: фронтенд&lt;br/&gt;Файл: frontend/spec.md" vertex="1">
+          <mxGeometry height="120" width="340" x="415" y="1369" as="geometry" />
+        </mxCell>
+        <mxCell id="s4q" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="&lt;b&gt;ШАГ 4 · План проверки&lt;/b&gt;&lt;br/&gt;На каком уровне проверяется&lt;br/&gt;каждый критерий приёмки&lt;br/&gt;―――&lt;br/&gt;Кто: тестирование&lt;br/&gt;Файл: qa/test-plan.md" vertex="1">
+          <mxGeometry height="120" width="340" x="775" y="1369" as="geometry" />
+        </mxCell>
+        <mxCell id="g4" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#C9A227;fontColor=#3D3016;fontSize=11;" value="Бэкенд и фронтенд ссылаются на одну&lt;br/&gt;и ту же версию контракта?&lt;br/&gt;bash scripts/validate.sh" vertex="1">
+          <mxGeometry height="73" width="450" x="360" y="1534" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="&lt;b&gt;ШАГ 5 · Продумать устройство&lt;/b&gt;&lt;br/&gt;Как это будет сделано внутри: схема данных, перевод старых&lt;br/&gt;данных на новую схему, что делать, если придётся откатывать,&lt;br/&gt;по каким признакам следить за работой&lt;br/&gt;―――&lt;br/&gt;Кто: бэкенд, фронтенд, эксплуатация&lt;br/&gt;Файлы: backend/design.md, frontend/design.md, ops/spec.md" vertex="1">
+          <mxGeometry height="141" width="450" x="360" y="1652" as="geometry" />
+        </mxCell>
+        <mxCell id="g5" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#C9A227;fontColor=#3D3016;fontSize=11;" value="Описано, как откатиться? Старый код продолжит&lt;br/&gt;работать с новой схемой данных?&lt;br/&gt;Понятно, за чем следить после выката?" vertex="1">
+          <mxGeometry height="73" width="450" x="360" y="1838" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="&lt;b&gt;ШАГ 6 · Составить план работ&lt;/b&gt;&lt;br/&gt;Один список задач на всю фичу, с порядком:&lt;br/&gt;контракт → сервер → клиент → сквозные тесты.&lt;br/&gt;Отдельные планы по командам не подходят: тогда порядок&lt;br/&gt;между ними никто не согласовал&lt;br/&gt;―――&lt;br/&gt;Кто: все вместе &amp;nbsp;·&amp;nbsp; Файл: tasks.md" vertex="1">
+          <mxGeometry height="141" width="450" x="360" y="1956" as="geometry" />
+        </mxCell>
+        <mxCell id="g6" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#C9A227;fontColor=#3D3016;fontSize=11;" value="Каждая задача ссылается на утверждение&lt;br/&gt;из описания? Есть задачи Z-*&lt;br/&gt;на обновление мастер-спеки?" vertex="1">
+          <mxGeometry height="73" width="450" x="360" y="2142" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="&lt;b&gt;ШАГ 7 · Написать код&lt;/b&gt;&lt;br/&gt;Идёт в репозиториях кода, не здесь. В этом репозитории&lt;br/&gt;меняются только статусы участников в change.yaml&lt;br/&gt;―――&lt;br/&gt;Кто: все компетенции" vertex="1">
+          <mxGeometry height="107" width="450" x="360" y="2260" as="geometry" />
+        </mxCell>
+        <mxCell id="g7" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#C9A227;fontColor=#3D3016;fontSize=11;" value="Выяснилось, что описание&lt;br/&gt;не соответствует действительности?" vertex="1">
+          <mxGeometry height="60" width="450" x="360" y="2412" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="&lt;b&gt;ШАГ 8 · Перенести знание в мастер-спеку&lt;/b&gt;&lt;br/&gt;Дописать в openspec/specs/capability/, как система работает&lt;br/&gt;теперь — в настоящем времени, без истории. Затем архивировать&lt;br/&gt;каталог изменения и убрать фичефлаг&lt;br/&gt;―――&lt;br/&gt;Кто: владелец фичи&lt;br/&gt;bash scripts/archive-change.sh id" vertex="1">
+          <mxGeometry height="141" width="450" x="360" y="2517" as="geometry" />
+        </mxCell>
+        <mxCell id="g8" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#C9A227;fontColor=#3D3016;fontSize=11;" value="Мастер-спека описывает новое поведение?&lt;br/&gt;master_spec_updated: true" vertex="1">
+          <mxGeometry height="60" width="450" x="360" y="2703" as="geometry" />
+        </mxCell>
+        <mxCell id="done" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E9F6EC;strokeColor=#4A8F5F;fontColor=#16301F;fontSize=12;" value="&lt;b&gt;Фича завершена&lt;/b&gt;" vertex="1">
+          <mxGeometry height="55" width="250" x="460" y="2808" as="geometry" />
+        </mxCell>
+        <mxCell id="p3note" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBFCFE;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=13;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;dashed=1;" value="Чаще всего упускают шаг 8, считая его формальностью. Пока мастер-спека не описывает&lt;br/&gt;новое поведение, фича не завершена — даже если код работает у пользователей&lt;br/&gt;и задача в трекере закрыта. Иначе через год мастер-спека описывает систему,&lt;br/&gt;которой уже нет, и пользоваться ей нельзя." vertex="1">
+          <mxGeometry height="112" width="530" x="40" y="2908" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s0_g0" edge="1" parent="1" source="s0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="g0" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s1_g1" edge="1" parent="1" source="s1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="g1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s2_g2" edge="1" parent="1" source="s2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="g2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s3_g3" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="g3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s5_g5" edge="1" parent="1" source="s5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="g5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s6_g6" edge="1" parent="1" source="s6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="g6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s7_g7" edge="1" parent="1" source="s7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="g7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s8_g8" edge="1" parent="1" source="s8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="g8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g0y" edge="1" parent="1" source="g0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="s1" value="да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g1y" edge="1" parent="1" source="g1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="s2" value="да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g2y" edge="1" parent="1" source="g2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="s3" value="да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g3y" edge="1" parent="1" source="g3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="par" value="да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pb" edge="1" parent="1" source="par" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="s4b" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pf" edge="1" parent="1" source="par" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="s4f" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pq" edge="1" parent="1" source="par" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="s4q" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_bg" edge="1" parent="1" source="s4b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="g4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fg" edge="1" parent="1" source="s4f" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="g4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_qg" edge="1" parent="1" source="s4q" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="g4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g4y" edge="1" parent="1" source="g4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="s5" value="да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g5y" edge="1" parent="1" source="g5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="s6" value="да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g6y" edge="1" parent="1" source="g6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="s7" value="да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g7n" edge="1" parent="1" source="g7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="s8" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g8y" edge="1" parent="1" source="g8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="done" value="да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_g0" edge="1" parent="1" source="g0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#C0392B;fontColor=#8E2C21;dashed=1;" target="s0" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_g1" edge="1" parent="1" source="g1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#C0392B;fontColor=#8E2C21;dashed=1;" target="s1" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_g2" edge="1" parent="1" source="g2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#C0392B;fontColor=#8E2C21;dashed=1;" target="s2" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_g3" edge="1" parent="1" source="g3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#C0392B;fontColor=#8E2C21;dashed=1;" target="s3" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_g4" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#C0392B;fontColor=#8E2C21;dashed=1;" value="нет: версии разошлись">
+          <mxGeometry relative="1" x="-0.6823" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="40.07" y="1570.47" />
+              <mxPoint x="40.07" y="1035.53" />
+            </Array>
+            <mxPoint x="349.93" y="1570.5" as="sourcePoint" />
+            <mxPoint x="349.93" y="1035.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b_g5" edge="1" parent="1" source="g5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#C0392B;fontColor=#8E2C21;dashed=1;" target="s5" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_g6" edge="1" parent="1" source="g6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#C0392B;fontColor=#8E2C21;dashed=1;" target="s6" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_g7" edge="1" parent="1" source="g7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#C0392B;fontColor=#8E2C21;dashed=1;" target="s7" value="да: сначала правим&amp;#10;описание, потом код">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_g8" edge="1" parent="1" source="g8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#C0392B;fontColor=#8E2C21;dashed=1;" target="s8" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="4. Сокращённые маршруты" id="4">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="g_b" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBFCFE;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=13;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;dashed=1;" value="&lt;b&gt;МАРШРУТ B · Работа внутри одной компетенции, граница не меняется&lt;/b&gt;" vertex="1">
+          <mxGeometry height="155" width="1090" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="proposal.md: зачем меняем&lt;br/&gt;и почему хватит&lt;br/&gt;сокращённого пути" vertex="1">
+          <mxGeometry height="76" width="165" x="60" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="Описание своей&lt;br/&gt;компетенции" vertex="1">
+          <mxGeometry height="76" width="165" x="241" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b1_b2" edge="1" parent="1" source="b1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="b2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="tasks.md,&lt;br/&gt;включая задачи Z-*" vertex="1">
+          <mxGeometry height="76" width="165" x="422" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b2_b3" edge="1" parent="1" source="b2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="b3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="Код" vertex="1">
+          <mxGeometry height="76" width="165" x="603" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b3_b4" edge="1" parent="1" source="b3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="b4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="Обновить&lt;br/&gt;мастер-спеку" vertex="1">
+          <mxGeometry height="76" width="165" x="784" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b4_b5" edge="1" parent="1" source="b4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="b5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="Архивация" vertex="1">
+          <mxGeometry height="76" width="165" x="965" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b5_b6" edge="1" parent="1" source="b5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="b6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g_c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBFCFE;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=13;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;dashed=1;" value="&lt;b&gt;МАРШРУТ C1 · Дефект: описание верное, код ему не следует&lt;/b&gt;" vertex="1">
+          <mxGeometry height="155" width="1090" x="40" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="Описание не меняется:&lt;br/&gt;оно уже говорит,&lt;br/&gt;как должно быть" vertex="1">
+          <mxGeometry height="76" width="245" x="60" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="Правится код" vertex="1">
+          <mxGeometry height="76" width="245" x="327" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c11_c12" edge="1" parent="1" source="c11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="c12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="Добавляется тест&lt;br/&gt;по существующему&lt;br/&gt;критерию приёмки" vertex="1">
+          <mxGeometry height="76" width="245" x="594" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c12_c13" edge="1" parent="1" source="c12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="c13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="Каталог изменения&lt;br/&gt;не нужен" vertex="1">
+          <mxGeometry height="76" width="245" x="861" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c13_c14" edge="1" parent="1" source="c13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="c14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g_c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBFCFE;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=13;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;dashed=1;" value="&lt;b&gt;МАРШРУТ C2 · Дефект: в описании пробел или ошибка&lt;/b&gt;" vertex="1">
+          <mxGeometry height="155" width="1090" x="40" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="proposal.md: что сломалось&lt;br/&gt;и чего не хватало&lt;br/&gt;в описании" vertex="1">
+          <mxGeometry height="76" width="245" x="60" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="Правится описание,&lt;br/&gt;добавляется критерий&lt;br/&gt;на этот случай" vertex="1">
+          <mxGeometry height="76" width="245" x="327" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c21_c22" edge="1" parent="1" source="c21" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="c22" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="Затем код" vertex="1">
+          <mxGeometry height="76" width="245" x="594" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c22_c23" edge="1" parent="1" source="c22" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="c23" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="Перенос&lt;br/&gt;в мастер-спеку" vertex="1">
+          <mxGeometry height="76" width="245" x="861" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c23_c24" edge="1" parent="1" source="c23" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="c24" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g_d" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBFCFE;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=13;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;dashed=1;" value="&lt;b&gt;МАРШРУТ D · Правка формулировки, поведение не меняется&lt;/b&gt;" vertex="1">
+          <mxGeometry height="155" width="1090" x="40" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="Правка текста напрямую&lt;br/&gt;в specs/ или changes/" vertex="1">
+          <mxGeometry height="76" width="300" x="60" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#4A6FA5;fontColor=#1A2B45;fontSize=12;arcSize=8;" value="Ревью владельца&lt;br/&gt;capability" vertex="1">
+          <mxGeometry height="76" width="300" x="388" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d1_d2" edge="1" parent="1" source="d1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6B7C93;fontSize=11;fontColor=#3B4A5E;endArrow=block;endFill=1;" target="d2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4note" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBFCFE;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=13;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;dashed=1;" value="Различие C1 и C2 определяется одним вопросом: что говорит описание про этот случай.&lt;br/&gt;&lt;br/&gt;Описание верное, а код ему не следует — правится &lt;b&gt;только код&lt;/b&gt;. Подгонка описания под фактическое поведение&lt;br/&gt;превратит дефект в норму, и в следующий раз никто уже не сможет сказать, что здесь ошибка.&lt;br/&gt;&lt;br/&gt;В описании пробел или ошибка — правится &lt;b&gt;сначала описание, потом код&lt;/b&gt;. Иначе причина дефекта остаётся&lt;br/&gt;на месте: поведение по-прежнему нигде не зафиксировано, и та же ошибка вернётся в следующей задаче." vertex="1">
+          <mxGeometry height="135" width="1090" x="40" y="765" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="5. Кто что заполняет" id="5">
+    <mxGraphModel dx="1222" dy="916" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t_title" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBFCFE;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=13;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;dashed=1;" value="&lt;b&gt;Где ваша работа&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="1000" x="40" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="h_40" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE9FB;strokeColor=#2F5C9E;fontColor=#12294A;fontSize=12;fontStyle=1;" value="Компетенция" vertex="1">
+          <mxGeometry height="40" width="300" x="40" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="h_340" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE9FB;strokeColor=#2F5C9E;fontColor=#12294A;fontSize=12;fontStyle=1;" value="Что заполняете" vertex="1">
+          <mxGeometry height="40" width="520" x="340" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="h_860" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE9FB;strokeColor=#2F5C9E;fontColor=#12294A;fontSize=12;fontStyle=1;" value="Шаги маршрута A" vertex="1">
+          <mxGeometry height="40" width="180" x="860" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c_0_40" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Продукт, владелец фичи" vertex="1">
+          <mxGeometry height="40" width="300" x="40" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c_0_340" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="change.yaml, proposal.md, архивация" vertex="1">
+          <mxGeometry height="40" width="520" x="340" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c_0_860" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="0, 1, 8" vertex="1">
+          <mxGeometry height="40" width="180" x="860" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c_1_40" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Аналитика" vertex="1">
+          <mxGeometry height="40" width="300" x="40" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="c_1_340" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="analysis/requirements.md, analysis/acceptance.md" vertex="1">
+          <mxGeometry height="40" width="520" x="340" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="c_1_860" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="2" vertex="1">
+          <mxGeometry height="40" width="180" x="860" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="c_2_40" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Бэкенд" vertex="1">
+          <mxGeometry height="40" width="300" x="40" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="c_2_340" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="contracts/, backend/spec.md, backend/design.md" vertex="1">
+          <mxGeometry height="40" width="520" x="340" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="c_2_860" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="3, 4, 5" vertex="1">
+          <mxGeometry height="40" width="180" x="860" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="c_3_40" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Фронтенд" vertex="1">
+          <mxGeometry height="40" width="300" x="40" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="c_3_340" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="contracts/, frontend/spec.md, frontend/design.md" vertex="1">
+          <mxGeometry height="40" width="520" x="340" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="c_3_860" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="3, 4, 5" vertex="1">
+          <mxGeometry height="40" width="180" x="860" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="c_4_40" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Тестирование" vertex="1">
+          <mxGeometry height="40" width="300" x="40" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="c_4_340" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="qa/test-plan.md, участие в критериях приёмки" vertex="1">
+          <mxGeometry height="40" width="520" x="340" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="c_4_860" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="2, 4" vertex="1">
+          <mxGeometry height="40" width="180" x="860" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="c_5_40" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Эксплуатация" vertex="1">
+          <mxGeometry height="40" width="300" x="40" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="c_5_340" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="ops/spec.md" vertex="1">
+          <mxGeometry height="40" width="520" x="340" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="c_5_860" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="5" vertex="1">
+          <mxGeometry height="40" width="180" x="860" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="c_6_40" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="Все вместе" vertex="1">
+          <mxGeometry height="40" width="300" x="40" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="c_6_340" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="встреча про «зачем», tasks.md" vertex="1">
+          <mxGeometry height="40" width="520" x="340" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="c_6_860" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=12;align=left;spacingLeft=8;" value="1, 6" vertex="1">
+          <mxGeometry height="40" width="180" x="860" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="p5note" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBFCFE;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=13;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;dashed=1;" value="Контракт на шаге 3 — единственный документ, который бэкенд и фронтенд пишут &lt;b&gt;совместно&lt;/b&gt;.&lt;br/&gt;Не «бэкенд написал, фронтенд посмотрел»: тогда контракт получается проекцией внутренней&lt;br/&gt;модели данных сервера, а не границей, удобной тому, кто этими данными пользуется.&lt;br/&gt;&lt;br/&gt;Компетенция, которая в фиче не участвует, всё равно отмечается в change.yaml как not_involved&lt;br/&gt;с причиной. Неотмеченная компетенция узнаёт о фиче за день до выката." vertex="1">
+          <mxGeometry height="125" width="1000" x="40" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="p5chk" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBFCFE;strokeColor=#9AAFC7;fontColor=#31465F;fontSize=13;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;dashed=1;" value="&lt;b&gt;Проверка перед каждым запросом на ревью&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;bash scripts/validate.sh&lt;br/&gt;spectral lint openspec/changes/&amp;lt;id&amp;gt;/contracts/*.yaml&lt;br/&gt;&lt;br/&gt;Разобранный пример со всеми заполненными файлами:&lt;br/&gt;openspec/changes/2026-08-example-mfa-login/&lt;br/&gt;Мастер-спека, которую он меняет: openspec/specs/auth/login/" vertex="1">
+          <mxGeometry height="155" width="1000" x="40" y="585" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

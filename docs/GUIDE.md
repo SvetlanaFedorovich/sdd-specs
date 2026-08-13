@@ -178,4 +178,7 @@ cp openspec/schemas/sdd-multi/templates/proposal.md openspec/changes/$FEATURE/
 - [CONVENTIONS.md](CONVENTIONS.md) — имена, версии, идентификаторы
 - [ANTIPATTERNS.md](ANTIPATTERNS.md) — ошибки, которые дороже всего обходятся
 - [AGENTS.md](AGENTS.md) — работа с ИИ-агентами в этом репозитории
-- `openspec/changes/2026-08-example-mfa-login/` — разобранный сквозной пример
+- [FLOW.md](FLOW.md) — схема-алгоритм: с чего начать и какой маршрут выбрать; редактируемая версия — [FLOW.drawio](FLOW.drawio)
+- [INTENT.md](INTENT.md) — формирование Intent, шаг 0
+- `openspec/changes/2026-08-example-mfa-login/` — разобранный сквозной пример: все артефакты заполнены
+- `openspec/specs/auth/login/` — мастер-спека, которую меняет этот пример

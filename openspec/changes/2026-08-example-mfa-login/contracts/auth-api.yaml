@@ -1,0 +1,408 @@
+openapi: 3.1.0
+info:
+  title: Auth API
+  version: 3.1.0
+  description: |
+    Вход в систему. Версия 3.1.0 добавляет второй фактор по одноразовому коду.
+
+    Изменение не breaking: POST /sessions продолжает возвращать сессию для знакомых
+    устройств и для клиентов ниже 5.2. Вариант ответа mfa_required появляется только
+    там, где раньше вход по одному паролю был единственным поведением.
+
+    Разбор изменения: contracts/README.md
+
+servers:
+  - url: https://api.example.com/v3
+
+tags:
+  - name: sessions
+    description: Создание и подтверждение сессии
+
+paths:
+  /sessions:
+    post:
+      tags: [sessions]
+      operationId: createSession
+      summary: Шаг 1 — проверка пароля
+      description: |
+        Возвращает либо сессию (устройство знакомо), либо состояние mfa_required
+        с промежуточным токеном. Различать варианты следует по полю result.
+      parameters:
+        - $ref: '#/components/parameters/ClientVersion'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSessionRequest'
+      responses:
+        '200':
+          description: Сессия создана либо требуется второй фактор
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateSessionResponse'
+              examples:
+                session:
+                  summary: Знакомое устройство — сессия сразу
+                  value:
+                    result: session
+                    access_token: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.example
+                    expires_in: 3600
+                mfaRequired:
+                  summary: Незнакомое устройство — нужен код
+                  value:
+                    result: mfa_required
+                    mfa_token: 8f14e45fceea167a5a36dedd4bea2543
+                    channel: sms
+                    channel_hint: "+7 *** *** 45 67"
+                    expires_in: 300
+                    attempts_left: 5
+                    resend_available_in: 60
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Нет подтверждённого канала доставки
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: MFA_CHANNEL_REQUIRED
+                message: Требуется подтверждённый канал доставки кода
+                recovery_url: https://example.com/account/recovery
+        '423':
+          description: Аккаунт заблокирован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: ACCOUNT_LOCKED
+                message: Аккаунт заблокирован
+        '503':
+          $ref: '#/components/responses/DeliveryFailed'
+
+  /sessions/mfa/confirm:
+    post:
+      tags: [sessions]
+      operationId: confirmMfa
+      summary: Шаг 2 — подтверждение кода
+      description: |
+        Обменивает промежуточный токен и код на сессию. Успешное подтверждение
+        аннулирует промежуточное состояние: повторный запрос с тем же токеном
+        возвращает MFA_TOKEN_INVALID.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfirmMfaRequest'
+      responses:
+        '200':
+          description: Сессия создана
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '401':
+          description: Промежуточное состояние истекло, аннулировано или не существует
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: MFA_TOKEN_INVALID
+                message: Начните вход заново
+        '422':
+          description: Код неверен
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MfaCodeInvalidError'
+              example:
+                code: MFA_CODE_INVALID
+                message: Неверный код
+                attempts_left: 3
+        '429':
+          description: Исчерпаны попытки ввода
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: MFA_ATTEMPTS_EXCEEDED
+                message: Попытки исчерпаны, начните вход заново
+
+  /sessions/mfa/resend:
+    post:
+      tags: [sessions]
+      operationId: resendMfaCode
+      summary: Повторная отправка кода
+      description: |
+        Отправляет тот же код повторно, не создавая новый. Новый код заставил бы
+        пользователя вводить устаревшее значение из первого сообщения.
+        Не сбрасывает ни TTL состояния, ни счётчик попыток ввода.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResendMfaRequest'
+      responses:
+        '200':
+          description: Код отправлен повторно
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResendMfaResponse'
+              example:
+                channel: sms
+                channel_hint: "+7 *** *** 45 67"
+                resend_available_in: 60
+                resends_left: 2
+        '401':
+          description: Промежуточное состояние недействительно
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: MFA_TOKEN_INVALID
+                message: Начните вход заново
+        '429':
+          description: Повтор запрошен слишком рано либо исчерпан лимит повторов
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetryAfterError'
+              examples:
+                tooSoon:
+                  value:
+                    code: MFA_RESEND_TOO_SOON
+                    message: Повторная отправка будет доступна позже
+                    retry_after_seconds: 41
+                limitExceeded:
+                  value:
+                    code: MFA_RESEND_LIMIT_EXCEEDED
+                    message: Лимит повторных отправок исчерпан
+        '503':
+          $ref: '#/components/responses/DeliveryFailed'
+
+components:
+  parameters:
+    ClientVersion:
+      name: X-Client-Version
+      in: header
+      required: false
+      description: |
+        Версия клиента. Клиенты ниже 5.2 не получают вариант mfa_required
+        до истечения периода поддержки. Определение по заголовку, а не по наличию
+        поля в запросе: наличие поля зависит от поведения пользователя, версия — нет.
+      schema:
+        type: string
+        pattern: '^\d+\.\d+(\.\d+)?$'
+        examples: ['5.2', '5.1.3']
+
+  schemas:
+    CreateSessionRequest:
+      type: object
+      required: [login, password]
+      additionalProperties: false
+      properties:
+        login:
+          type: string
+          minLength: 1
+          maxLength: 254
+        password:
+          type: string
+          minLength: 1
+          maxLength: 256
+          writeOnly: true
+        device_fingerprint:
+          type: string
+          description: |
+            Подписанный отпечаток устройства, сохранённый клиентом после предыдущего
+            подтверждения. Отсутствующий или неразбираемый отпечаток означает
+            незнакомое устройство: отказ в сторону строгости, а не доступа.
+          minLength: 32
+          maxLength: 512
+
+    CreateSessionResponse:
+      oneOf:
+        - $ref: '#/components/schemas/Session'
+        - $ref: '#/components/schemas/MfaRequired'
+      discriminator:
+        propertyName: result
+        mapping:
+          session: '#/components/schemas/Session'
+          mfa_required: '#/components/schemas/MfaRequired'
+
+    Session:
+      type: object
+      required: [result, access_token, expires_in]
+      properties:
+        result:
+          type: string
+          const: session
+        access_token:
+          type: string
+        expires_in:
+          type: integer
+          description: Время жизни токена в секундах
+          examples: [3600]
+        device_fingerprint:
+          type: string
+          description: |
+            Возвращается, если устройство было помечено как доверенное на этом входе.
+            Клиент сохраняет значение и предъявляет при следующем входе.
+
+    MfaRequired:
+      type: object
+      required: [result, mfa_token, channel, channel_hint, expires_in, attempts_left]
+      properties:
+        result:
+          type: string
+          const: mfa_required
+        mfa_token:
+          type: string
+          description: |
+            Промежуточный токен. Не является токеном сессии: любая операция, кроме
+            подтверждения и повторной отправки, отвечает на него 401.
+          minLength: 32
+          maxLength: 512
+        channel:
+          $ref: '#/components/schemas/DeliveryChannel'
+        channel_hint:
+          type: string
+          description: Канал доставки в маскированном виде
+          examples: ['+7 *** *** 45 67', 'i***v@example.com']
+        expires_in:
+          type: integer
+          description: Сколько секунд живёт промежуточное состояние
+          maximum: 300
+          examples: [300]
+        attempts_left:
+          type: integer
+          minimum: 0
+          maximum: 5
+          examples: [5]
+        resend_available_in:
+          type: integer
+          description: Через сколько секунд доступна повторная отправка
+          examples: [60]
+
+    ConfirmMfaRequest:
+      type: object
+      required: [mfa_token, code]
+      additionalProperties: false
+      properties:
+        mfa_token:
+          type: string
+          minLength: 32
+          maxLength: 512
+        code:
+          type: string
+          description: |
+            Одноразовый код. Длина фиксирована: значение другой длины отклоняется
+            без обращения к хранилищу.
+          pattern: '^\d{6}$'
+          writeOnly: true
+        trust_device:
+          type: boolean
+          default: false
+          description: |
+            Пометить устройство доверенным на 30 дней. По умолчанию false:
+            запоминание устройства — осознанный выбор пользователя.
+
+    ResendMfaRequest:
+      type: object
+      required: [mfa_token]
+      additionalProperties: false
+      properties:
+        mfa_token:
+          type: string
+          minLength: 32
+          maxLength: 512
+
+    ResendMfaResponse:
+      type: object
+      required: [channel, channel_hint, resend_available_in, resends_left]
+      properties:
+        channel:
+          $ref: '#/components/schemas/DeliveryChannel'
+        channel_hint:
+          type: string
+        resend_available_in:
+          type: integer
+          examples: [60]
+        resends_left:
+          type: integer
+          minimum: 0
+          maximum: 3
+          examples: [2]
+
+    DeliveryChannel:
+      type: string
+      enum: [sms, email]
+      description: |
+        Фактический канал доставки. Может отличаться от основного: при отказе
+        провайдера SMS код уходит на подтверждённый email.
+
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          description: Машиночитаемый код. Полный перечень — в contracts/README.md
+        message:
+          type: string
+          description: Текст для пользователя
+        recovery_url:
+          type: string
+          format: uri
+          description: Путь восстановления доступа, если он применим к этой ошибке
+
+    MfaCodeInvalidError:
+      allOf:
+        - $ref: '#/components/schemas/Error'
+        - type: object
+          required: [attempts_left]
+          properties:
+            attempts_left:
+              type: integer
+              minimum: 0
+              maximum: 4
+
+    RetryAfterError:
+      allOf:
+        - $ref: '#/components/schemas/Error'
+        - type: object
+          properties:
+            retry_after_seconds:
+              type: integer
+              minimum: 0
+
+  responses:
+    Unauthorized:
+      description: |
+        Неверный логин или пароль. Ответ не раскрывает, потребовался бы второй фактор:
+        иначе эндпоинт превращается в оракул существования аккаунта.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: INVALID_CREDENTIALS
+            message: Неверный логин или пароль
+
+    DeliveryFailed:
+      description: Код не удалось доставить
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: MFA_DELIVERY_FAILED
+            message: Не удалось отправить код, попробуйте ещё раз

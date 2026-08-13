@@ -1,0 +1,119 @@
+# Действующий контракт входа. Состояние на 2026-08-12.
+# Версию 3.1.0 см. в openspec/changes/2026-08-example-mfa-login/contracts/ —
+# она станет действующей после архивации change (задача Z-1).
+
+openapi: 3.1.0
+info:
+  title: Auth API
+  version: 3.0.0
+  description: |
+    Вход в систему. Состояние на 2026-08-12.
+
+    Пароль — единственный фактор. Второй фактор проектируется в change
+    2026-08-example-mfa-login и появится в версии 3.1.0.
+
+servers:
+  - url: https://api.example.com/v3
+
+tags:
+  - name: sessions
+    description: Создание и продление сессии
+
+paths:
+  /sessions:
+    post:
+      tags: [sessions]
+      operationId: createSession
+      summary: Вход по логину и паролю
+      description: Создаёт сессию при верных учётных данных.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSessionRequest'
+      responses:
+        '200':
+          description: Сессия создана
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '423':
+          description: Аккаунт заблокирован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: ACCOUNT_LOCKED
+                message: Аккаунт заблокирован
+        '429':
+          description: |
+            Исчерпаны пять попыток подряд, вход по аккаунту заблокирован на 15 минут.
+            Остаток времени в ответе не возвращается — см. технический долг
+            в openspec/specs/auth/login/frontend.md.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: TOO_MANY_ATTEMPTS
+                message: Слишком много попыток, попробуйте через 15 минут
+
+components:
+  schemas:
+    CreateSessionRequest:
+      type: object
+      required: [login, password]
+      additionalProperties: false
+      properties:
+        login:
+          type: string
+          minLength: 1
+          maxLength: 254
+        password:
+          type: string
+          minLength: 1
+          maxLength: 256
+          writeOnly: true
+
+    Session:
+      type: object
+      required: [access_token, expires_in, refresh_token]
+      properties:
+        access_token:
+          type: string
+        expires_in:
+          type: integer
+          description: Время жизни токена в секундах
+          examples: [3600]
+        refresh_token:
+          type: string
+          description: Токен обновления, живёт 30 дней
+
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          description: Машиночитаемый код ошибки
+        message:
+          type: string
+          description: Текст для пользователя
+
+  responses:
+    Unauthorized:
+      description: |
+        Неверный логин или пароль. Ответ не различает, какая часть пары неверна:
+        иначе эндпоинт отвечает на вопрос о существовании аккаунта.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: INVALID_CREDENTIALS
+            message: Неверный логин или пароль
